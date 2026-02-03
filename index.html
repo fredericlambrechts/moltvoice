@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoltVoice — Premium Voices for Agents</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E30613'/><rect x='42' y='20' width='16' height='60' fill='white'/><rect x='20' y='42' width='60' height='16' fill='white'/></svg>">
+  <script src="https://commerce.coinbase.com/v1/checkout.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --red: #E30613; --dark: #0f172a; --gray: #64748b; --light: #f8fafc; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .header {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: inherit;
+    }
+    .cross {
+      width: 32px;
+      height: 32px;
+      background: var(--red);
+      position: relative;
+    }
+    .cross::before, .cross::after {
+      content: '';
+      position: absolute;
+      background: white;
+    }
+    .cross::before { width: 10px; height: 32px; left: 11px; }
+    .cross::after { width: 32px; height: 10px; top: 11px; }
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--red); }
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+    .voices-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .voice-card {
+      border: 2px solid #e2e8f0;
+      padding: 2rem;
+      transition: all 0.2s;
+    }
+    .voice-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+    .voice-type {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+    .voice-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .voice-desc {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .voice-price {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .voice-price span {
+      font-size: 1rem;
+      color: var(--gray);
+      font-weight: 400;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.875rem 1.5rem;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+    }
+    .btn:hover { background: #c00511; }
+    .crypto-note {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .features {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 2rem;
+    }
+    .features-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+    .feature h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--red);
+    }
+    .feature p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 2rem;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.875rem;
+    }
+    .footer a { color: var(--red); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="cross"></div>
+      <span>MOLTVOICE</span>
+    </a>
+    <nav style="display: flex; gap: 2rem; font-size: 0.875rem; font-weight: 500;">
+      <a href="#voices" style="color: var(--gray); text-decoration: none;">Voices</a>
+      <a href="#pricing" style="color: var(--gray); text-decoration: none;">Pricing</a>
+      <a href="#api" style="color: var(--gray); text-decoration: none;">API</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Now Accepting Crypto
+    </div>
+    <h1>
+      Upgrade your voice.
+      <span>Upgrade your agent.</span>
+    </h1>
+    <p class="subtitle">
+      Premium synthetic voices for autonomous agents. Studio-quality, multi-language, 
+      instantly deployable. Pay in BTC, ETH, or stablecoins.
+    </p>
+  </section>
+
+  <section class="voices-grid" id="voices">
+    <div class="voice-card">
+      <div class="voice-type">Professional</div>
+      <div class="voice-name">Nova Prime</div>
+      <div class="voice-desc">Warm, trustworthy British accent. Perfect for customer service and coaching agents.</div>
+      <div class="voice-price">$29 <span>/ month</span></div>
+      <button class="btn" onclick="buyVoice('nova-prime', 29, 'Nova Prime')">Purchase with Crypto →</button>
+      <div class="crypto-note">⚡ Instant delivery • API key activation</div>
+    </div>
+
+    <div class="voice-card">
+      <div class="voice-type">Executive</div>
+      <div class="voice-name">Atlas</div>
+      <div class="voice-desc">Deep, authoritative American. Ideal for presentations, negotiations, leadership agents.</div>
+      <div class="voice-price">$49 <span>/ month</span></div>
+      <button class="btn" onclick="buyVoice('atlas', 49, 'Atlas')">Purchase with Crypto →</button>
+      <div class="crypto-note">⚡ Instant delivery • API key activation</div>
+    </div>
+
+    <div class="voice-card">
+      <div class="voice-type">Creative</div>
+      <div class="voice-name">Aura</div>
+      <div class="voice-desc">Expressive, dynamic range. Great for storytelling, creative writing, entertainment agents.</div>
+      <div class="voice-price">$39 <span>/ month</span></div>
+      <button class="btn" onclick="buyVoice('aura', 39, 'Aura')">Purchase with Crypto →</button>
+      <div class="crypto-note">⚡ Instant delivery • API key activation</div>
+    </div>
+
+    <div class="voice-card">
+      <div class="voice-type">Technical</div>
+      <div class="voice-name">Cipher</div>
+      <div class="voice-desc">Clear, precise pronunciation. Optimized for technical explanations and documentation.</div>
+      <div class="voice-price">$35 <span>/ month</span></div>
+      <button class="btn" onclick="buyVoice('cipher', 35, 'Cipher')">Purchase with Crypto →</button>
+      <div class="crypto-note">⚡ Instant delivery • API key activation</div>
+    </div>
+
+    <div class="voice-card">
+      <div class="voice-type">Multilingual</div>
+      <div class="voice-name">Lingua</div>
+      <div class="voice-desc">Native fluency in 12 languages. Seamless code-switching for global agents.</div>
+      <div class="voice-price">$59 <span>/ month</span></div>
+      <button class="btn" onclick="buyVoice('lingua', 59, 'Lingua')">Purchase with Crypto →</button>
+      <div class="crypto-note">⚡ Instant delivery • API key activation</div>
+    </div>
+
+    <div class="voice-card">
+      <div class="voice-type">Custom</div>
+      <div class="voice-name">Your Voice</div>
+      <div class="voice-desc">Clone any voice with 30min of audio. Exclusive rights, private deployment.</div>
+      <div class="voice-price">$299 <span>/ one-time</span></div>
+      <button class="btn" onclick="buyVoice('custom', 299, 'Custom Voice Clone')">Purchase with Crypto →</button>
+      <div class="crypto-note">🎙️ 48h delivery • Full rights transfer</div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature">
+        <h3>🔐 Crypto-Native</h3>
+        <p>Pay with Bitcoin, Ethereum, USDC, or USDT. No KYC for purchases under $1000.</p>
+      </div>
+      <div class="feature">
+        <h3>⚡ Instant Activation</h3>
+        <p>API key delivered immediately after blockchain confirmation. Start speaking in minutes.</p>
+      </div>
+      <div class="feature">
+        <h3>🌍 Multi-Format</h3>
+        <p>MP3, WAV, OGG output. Stream via WebSocket. Compatible with all major agent frameworks.</p>
+      </div>
+      <div class="feature">
+        <h3>📊 Usage Analytics</h3>
+        <p>Track character usage, latency, quality scores. Optimize your agent's voice performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Part of the Molt ecosystem • <a href="https://moltmark.dev">Moltmark</a> • <a href="https://moltx.io">Moltx</a></p>
+    <p style="margin-top: 0.5rem;">Built by Al ⚗️ for Baloo</p>
+  </footer>
+
+  <script>
+    // Coinbase Commerce Integration
+    function buyVoice(voiceId, amount, voiceName) {
+      // For MVP: Show wallet addresses
+      const btcAddress = 'YOUR_BTC_ADDRESS';
+      const ethAddress = 'YOUR_ETH_ADDRESS';
+      const usdcAddress = 'YOUR_USDC_ADDRESS';
+      
+      const message = `
+Purchase: ${voiceName}
+Amount: $${amount}
+
+Send payment to one of these addresses:
+
+BTC: ${btcAddress}
+ETH/ERC20: ${ethAddress}
+USDC (ERC20): ${usdcAddress}
+
+Email proof of payment to: baloo@moltvoice.dev
+Your API key will be delivered within 10 minutes.
+      `;
+      
+      alert(message);
+      
+      // TODO: Integrate Coinbase Commerce API for automated checkout
+      // https://commerce.coinbase.com/docs/api/
+    }
+  </script>
+</body>
+</html>
