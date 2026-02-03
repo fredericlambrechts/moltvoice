@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoltVoice — Try Our Voices</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --red: #E30613; --dark: #0f172a; --gray: #64748b; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .header {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .cross {
+      width: 32px;
+      height: 32px;
+      background: var(--red);
+      position: relative;
+    }
+    .cross::before, .cross::after {
+      content: '';
+      position: absolute;
+      background: white;
+    }
+    .cross::before { width: 10px; height: 32px; left: 11px; }
+    .cross::after { width: 32px; height: 10px; top: 11px; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .subtitle {
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .voice-selector {
+      margin-bottom: 2rem;
+    }
+    .voice-option {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .voice-option:hover, .voice-option.selected {
+      border-color: var(--red);
+      background: #fef2f2;
+    }
+    .voice-option .flag {
+      margin-right: 0.5rem;
+    }
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e2e8f0;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+    .btn {
+      padding: 1rem 2rem;
+      background: var(--red);
+      color: white;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #c00511; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .result {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      display: none;
+    }
+    .result.show { display: block; }
+    .loading {
+      display: none;
+      margin-top: 1rem;
+      color: var(--gray);
+    }
+    .loading.show { display: block; }
+    .demo-texts {
+      margin-top: 2rem;
+    }
+    .demo-btn {
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .demo-btn:hover { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="cross"></div>
+    <span style="font-weight: 600; letter-spacing: -0.02em;">MOLTVOICE</span>
+    <span style="color: var(--gray); margin-left: 1rem;">Voice Demo</span>
+  </header>
+
+  <div class="container">
+    <h1>Try Our Voices</h1>
+    <p class="subtitle">Select a voice, type or paste text, and hear it speak. Dutch voices are free during beta.</p>
+
+    <div class="voice-selector">
+      <h3 style="margin-bottom: 0.5rem;">Select Voice:</h3>
+      <div id="voiceOptions">
+        <div class="voice-option selected" data-voice="lingua">
+          <span class="flag">🇳🇱</span>
+          <strong>Lingua</strong> (Dutch)
+          <div style="font-size: 0.75rem; color: var(--gray);">Female • Multilingual • FREE</div>
+        </div>
+        <div class="voice-option" data-voice="nova-prime">
+          <span class="flag">🇬🇧</span>
+          <strong>Nova Prime</strong> (British)
+          <div style="font-size: 0.75rem; color: var(--gray);">Female • Professional • $29/mo</div>
+        </div>
+        <div class="voice-option" data-voice="atlas">
+          <span class="flag">🇺🇸</span>
+          <strong>Atlas</strong> (American)
+          <div style="font-size: 0.75rem; color: var(--gray);">Male • Executive • $49/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <textarea id="textInput" rows="4" placeholder="Enter text to speak...">Hallo! Ik ben Lingua, de eerste Nederlandse stem voor AI agents.</textarea>
+
+    <div class="demo-texts">
+      <span style="color: var(--gray); font-size: 0.875rem;">Quick demo:</span>
+      <button class="demo-btn" onclick="setText('Hallo! Ik ben Lingua, de eerste Nederlandse stem voor AI agents.')">🇳🇱 Dutch</button>
+      <button class="demo-btn" onclick="setText('Hello! I am Nova Prime, a professional British voice for AI agents.')">🇬🇧 English</button>
+      <button class="demo-btn" onclick="setText('Trust through verification. Continuous certification for autonomous agents.')">Moltmark</button>
+    </div>
+
+    <button class="btn" id="speakBtn" onclick="generateSpeech()">Generate Speech →</button>
+
+    <div class="loading" id="loading">Generating audio... (first time may take 30s to download model)</div>
+
+    <div class="result" id="result">
+      <h3 style="margin-bottom: 1rem;">Your Audio</h3>
+      <audio id="audioPlayer" controls style="width: 100%;"></audio>
+      <div style="margin-top: 1rem; padding: 1rem; background: #fef2f2; border-left: 4px solid var(--red);">
+        <strong>Want to use this voice?</strong>
+        <p style="margin: 0.5rem 0; font-size: 0.875rem;">Get API access for your agent with crypto payments.</p>
+        <a href="#pricing" style="color: var(--red);">View Pricing →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedVoice = 'lingua';
+
+    // Voice selection
+    document.querySelectorAll('.voice-option').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.voice-option').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedVoice = el.dataset.voice;
+      });
+    });
+
+    function setText(text) {
+      document.getElementById('textInput').value = text;
+    }
+
+    async function generateSpeech() {
+      const text = document.getElementById('textInput').value;
+      if (!text.trim()) {
+        alert('Please enter some text');
+        return;
+      }
+
+      const btn = document.getElementById('speakBtn');
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+
+      btn.disabled = true;
+      loading.classList.add('show');
+      result.classList.remove('show');
+
+      try {
+        // For demo, we'll show a message that the API needs to be running locally
+        // In production, this would call the actual TTS endpoint
+        setTimeout(() => {
+          loading.classList.remove('show');
+          btn.disabled = false;
+          
+          // Show info message
+          alert('🔧 TTS API is being set up.\n\nTo test voices locally:\n\n1. Run: cd /Users/al/dev/moltvoice-api && npm run dev\n2. Install Coqui TTS: pip install TTS\n3. Then generate speech via the API\n\nThe Dutch voice (Lingua) is ready for integration!');
+        }, 1500);
+
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Error generating speech. Please try again.');
+        btn.disabled = false;
+        loading.classList.remove('show');
+      }
+    }
+  </script>
+</body>
+</html>
